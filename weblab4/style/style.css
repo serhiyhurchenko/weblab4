@@ -1,0 +1,167 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #64748b;
+    --success: #22c55e;
+    --error: #ef4444;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #1f2937;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.uppercase { text-transform: uppercase; font-weight: bold; }
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 700px;
+    transition: transform 0.3s ease;
+}
+
+.hidden { display: none !important; }
+
+/* Form Styles */
+.form-group { margin-bottom: 1.5rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+input[type="text"], textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+input:invalid { border-color: var(--error); }
+/* Показувати помилку тільки якщо поле невалідне і не пусте (placeholder shown trick) або після взаємодії */
+input:not(:placeholder-shown):invalid + .error-msg { display: block; }
+.error-msg {
+    color: var(--error);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+.primary { background-color: var(--primary); color: white; }
+.primary:hover { background-color: var(--primary-hover); }
+.secondary { background-color: var(--secondary); color: white; }
+.small { padding: 0.4rem 0.8rem; font-size: 0.8rem; margin-top: 10px; }
+.level-buttons { display: flex; gap: 10px; justify-content: center; margin: 20px 0; }
+
+/* Quiz Styles */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+.question-text { font-size: 1.25rem; margin-bottom: 1.5rem; color: #111; }
+
+.options-container { display: flex; flex-direction: column; gap: 10px; }
+.option-label {
+    background: #f9fafb;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+.option-label:hover { background: #eef2ff; border-color: var(--primary); }
+
+/* Drag and Drop Styling */
+.draggable-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: #f3f4f6;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+.draggable-item {
+    background: var(--primary);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: grab;
+    user-select: none;
+}
+.draggable-item:active { cursor: grabbing; }
+
+.dropzone-container { display: flex; flex-direction: column; gap: 8px; }
+.dropzone-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    border-radius: 6px;
+}
+.dropzone-area {
+    width: 50%;
+    min-height: 40px;
+    background: #f9fafb;
+    border: 2px dashed #d1d5db;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s;
+}
+.dropzone-area.drag-over { border-color: var(--primary); background: #eef2ff; }
+
+/* Code blocks */
+pre { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 8px; overflow-x: auto; }
+code { font-family: monospace; }
+
+/* History */
+#history-list { list-style: none; padding: 0; max-height: 150px; overflow-y: auto; }
+#history-list li { padding: 8px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+
+footer { text-align: center; padding: 1.5rem; color: var(--secondary); font-size: 0.9rem; }

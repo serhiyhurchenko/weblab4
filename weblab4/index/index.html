@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 - Варіант 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <!-- Вимога: Група та ПІБ, Тема великими літерами -->
+        <p>Студент: <strong id="header-student-info">Група не визначена</strong></p>
+        <p>Тема: <span class="uppercase">ОСНОВИ JAVASCRIPT: УМОВНІ КОНСТРУКЦІЇ ТА ЦИКЛИ</span></p>
+    </div>
+</header>
+
+<main>
+    <!-- 1. Секція авторизації -->
+    <section id="auth-section" class="card">
+        <h2>Реєстрація</h2>
+        <form id="auth-form">
+            <div class="form-group">
+                <label for="username">Прізвище, Ім'я:</label>
+                <input type="text" id="username" required minlength="4" placeholder="Петренко Петро">
+                <span class="error-msg">Введіть повне ім'я (мінімум 4 символи)</span>
+            </div>
+            <div class="form-group">
+                <label for="group">Група (формат: АА-00):</label>
+                <!-- Валідація: 2 кириличні літери, дефіс, 2 цифри -->
+                <input type="text" id="group" required pattern="[А-ЯІЇЄ]{2}-\d{2}" placeholder="ІП-01" style="text-transform: uppercase;">
+                <span class="error-msg">Невірний формат. Приклад: ІП-01</span>
+            </div>
+            <button type="submit" class="btn primary">Почати тестування</button>
+        </form>
+    </section>
+
+    <!-- 2. Секція вибору рівня -->
+    <section id="level-section" class="card hidden">
+        <h2>Вітаємо, <span id="user-display">Студенте</span>!</h2>
+        <p>Оберіть рівень складності:</p>
+        <div class="level-buttons">
+            <button class="btn level-btn" data-level="easy">Початковий</button>
+            <button class="btn level-btn" data-level="medium">Середній</button>
+            <button class="btn level-btn" data-level="hard">Складний</button>
+        </div>
+
+        <div id="history-block">
+            <h3>Історія результатів (LocalStorage):</h3>
+            <ul id="history-list">
+                <li>Історія завантажується...</li>
+            </ul>
+            <button id="clear-history-btn" class="btn secondary small">Очистити історію</button>
+        </div>
+    </section>
+
+    <!-- 3. Секція тесту -->
+    <section id="quiz-section" class="card hidden">
+        <div class="quiz-header">
+            <span>Питання <span id="current-question-num">1</span>/10</span>
+            <span>Бали: <span id="current-score">0</span></span>
+        </div>
+
+        <div id="question-container">
+            <!-- Питання рендеряться сюди через JS -->
+        </div>
+
+        <div class="controls">
+            <button id="next-btn" class="btn primary">Далі</button>
+        </div>
+    </section>
+
+    <!-- 4. Секція результатів -->
+    <section id="result-section" class="card hidden">
+        <h2>Тест завершено!</h2>
+        <p>Студент: <span id="final-student"></span></p>
+        <div class="result-circle">
+            <span id="final-score-val">0</span>
+            <span class="result-label">балів</span>
+        </div>
+        <p id="result-message"></p>
+        <button id="restart-btn" class="btn primary">Спробувати ще раз</button>
+        <button id="to-menu-btn" class="btn secondary">До меню</button>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Лабораторна робота №4. Варіант 2.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
